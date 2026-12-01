@@ -3,6 +3,7 @@ import os
 
 import rsgispy
 import rsgispy.imagecalc.maths
+import rsgispy.imageutils.stats
 
 from pbprocesstools.pbpt_q_process import PBPTQProcessTool
 
@@ -14,7 +15,6 @@ class ProcessCmd(PBPTQProcessTool):
         super().__init__(cmd_name="perform_analysis.py", descript=None)
 
     def do_processing(self, **kwargs):
-        print("** Implemented your analysis here **")
         if os.path.exists(self.params["agb_img"]):
             band_defns = [
                 rsgispy.imagecalc.maths.BandDefn(band_name="agb", input_img=self.params["agb_img"],
