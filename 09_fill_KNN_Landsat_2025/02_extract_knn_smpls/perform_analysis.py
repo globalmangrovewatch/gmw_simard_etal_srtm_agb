@@ -13,8 +13,8 @@ class ProcessCmd(PBPTQProcessTool):
 
     def do_processing(self, **kwargs):
         rsgispy.imagecalc.fill.sample_knn_external_pixels(
-            in_fill_img=kwargs["ls_img"],
-            in_values_img=kwargs["agb_img"],
+            in_fill_img=self.params["ls_img"],
+            in_values_img=self.params["agb_img"],
             fill_bands=[1, 2, 3, 4, 5, 6],
             dist_bands=[1],
             fill_cols=[
@@ -37,13 +37,13 @@ class ProcessCmd(PBPTQProcessTool):
             bin_size=None,
             integer_bins=False,
             val_range=None,
-            in_msk_img=kwargs["gmw_ext_img"],
+            in_msk_img=self.params["gmw_ext_img"],
             img_msk_val=1,
             fill_no_data=None,
             values_no_data=None,
             include_xy=False,
             rnd_seed=42,
-            out_file=kwargs["out_data_file"],
+            out_file=self.params["out_data_file"],
             out_format="parquet",
             use_pbar=True,
         )
