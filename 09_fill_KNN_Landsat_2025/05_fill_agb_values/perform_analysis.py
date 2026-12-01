@@ -45,9 +45,16 @@ class ProcessCmd(PBPTQProcessTool):
                     datatype=rsgispy.TYPE_32FLOAT,
             )
         else:
-            agb_img_exists = os.path.exists(self.params["agb_img"])
-            agb_img = self.params["agb_img"] if agb_img_exists else None
-
+            if not os.path.exists(self.params["agb_img"]):
+                rsgispy.imageutils.blank.create_copy_img(self.params["fill_msk_img"], self.params["agb_img"],
+                                                         n_bands=1,
+                                                         pxl_val=0.0,
+                                                         gdalformat='GTIFF',
+                                                         datatype=None,
+                                                         no_data_val=None,
+                                                         calc_stats=False, use_pbar=False,
+                                                         creation_opts=None)
+            agb_img = self.params["agb_img"]
             landsat_img = self.params["ls_img"] # 6-band Landsat SR (Blue, Green, Red, NIR, SWIR1, SWIR2)
             mangrove_msk_img = self.params["gmw_ext25_img"]
             fill_img = self.params["fill_msk_img"]
