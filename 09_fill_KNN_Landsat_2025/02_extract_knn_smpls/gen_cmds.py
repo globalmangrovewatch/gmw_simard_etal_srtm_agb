@@ -20,18 +20,19 @@ class GenCmds(PBPTGenQProcessToolCmds):
             basename = self.get_file_basename(ref_img).replace("_reference", "")
             ls_img = os.path.join(kwargs["landsat_dir"], f"{basename}_landsat_2025.tif")
             agb_img = os.path.join(kwargs["agb_dir"], f"{basename}_srtm_gmw_agb.tif")
-            gmw_ext_img = os.path.join(
-                kwargs["gmw_ext_dir"], f"{basename}_gmw_v4112_2000.tif"
-            )
+            if os.path.exists(ls_img) and os.path.exists(agb_img):
+                gmw_ext_img = os.path.join(
+                    kwargs["gmw_ext_dir"], f"{basename}_gmw_v4112_2000.tif"
+                )
 
-            out_data_file = os.path.join(kwargs["out_dir"], f"{basename}.parquet")
-            if not os.path.exists(out_data_file):
-                c_dict = dict()
-                c_dict["ls_img"] = ls_img
-                c_dict["agb_img"] = agb_img
-                c_dict["gmw_ext_img"] = gmw_ext_img
-                c_dict["out_data_file"] = out_data_file
-                self.params.append(c_dict)
+                out_data_file = os.path.join(kwargs["out_dir"], f"{basename}.parquet")
+                if not os.path.exists(out_data_file):
+                    c_dict = dict()
+                    c_dict["ls_img"] = ls_img
+                    c_dict["agb_img"] = agb_img
+                    c_dict["gmw_ext_img"] = gmw_ext_img
+                    c_dict["out_data_file"] = out_data_file
+                    self.params.append(c_dict)
 
     def run_gen_commands(self):
         self.gen_command_info(
