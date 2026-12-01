@@ -71,7 +71,7 @@ class ProcessCmd(PBPTQProcessTool):
                     source=agb_src,
                     values_source=landsat_src,
                     ref_df=fill_smpls_df,
-                    fill_cols=["AGB"],
+                    fill_cols=["agb"],
                     dist_cols=landsat_cols,
                     fill_regions_source=fill_msk,
                     fill_region_val=1,
@@ -98,7 +98,7 @@ class ProcessCmd(PBPTQProcessTool):
                     out_agb_img,
                     datatype=rsgispy.TYPE_32FLOAT,
                     nodata=-9999.0,
-                    band_names=["AGB"],
+                    band_names=["agb"],
                     calc_stats=True,
                     creation_opts={"TILED": "YES", "COMPRESS": "DEFLATE"},
             )
